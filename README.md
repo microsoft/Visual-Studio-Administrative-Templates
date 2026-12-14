@@ -40,6 +40,35 @@ On Windows, you can test locally by leveraging the Windows Local Group Policy Ed
 
 **Note:** Depending on your company's policy, you might need to to force a group policy update via **gpupdate.exe** to apply changes
 
+## SQL Server Management Studio policies
+
+The shared package also includes independent SSMS templates:
+[SSMS.admx](settingFiles/admx/SSMS.admx) and
+[en-US/SSMS.adml](settingFiles/admx/en-US/SSMS.adml).
+Copy the ADMX file to the policy definitions folder and the ADML file to its matching language folder, or deploy them together to your domain Central Store.
+They don't depend on the Visual Studio template and don't require SSMS or Visual Studio on the management computer.
+
+Under **Computer Configuration > Administrative Templates > Microsoft SQL Server Management Studio > Copilot**, administrators can turn off:
+
+- All GitHub Copilot functionality, including signed-in and signed-out BYOK.
+- Copilot for Individual, while retaining otherwise-eligible Business and Enterprise use.
+- Copilot Agent Mode, while retaining otherwise-permitted read-only Ask and completions.
+- MCP integration in every Copilot mode, including built-in and user-configured MCP servers.
+- BYOK without GitHub sign-in, without itself blocking otherwise-permitted signed-in BYOK.
+
+These policies write separate `REG_DWORD` values under the native 64-bit machine key
+`HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot`.
+They don't change Visual Studio policy values.
+Enabled writes `1`, Disabled writes `0`, and Not Configured removes the policy value.
+Disabled and Not Configured don't grant access or override licensing, user choices, or other restrictions.
+The master policy takes precedence without erasing the individual feature policies.
+Policies apply to every user and policy-aware SSMS instance on the machine, including different versions, channels, and experimental instances.
+Restart SSMS after changes.
+
+Installing templates doesn't add enforcement to an older SSMS build.
+Runtime support is targeted for SSMS 22.14; the first supporting build and release availability must be confirmed before deployment.
+The new SSMS language resources are registered with the existing localization pipeline; translated resources must be produced before publishing the localized package.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a

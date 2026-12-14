@@ -14,4 +14,9 @@
     <PackageReference Include="coverlet.collector" Version="3.0.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\..\..\settingFiles\admx\SSMS.admx" Link="Templates\SSMS.admx" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\..\settingFiles\admx\en-US\SSMS.adml" Link="Templates\en-US\SSMS.adml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
