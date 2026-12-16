@@ -67,8 +67,7 @@ $admxTemplateLanguageTable = [ordered]@{
 
 $admx = "admx"
 $exeFilesToCopy = @( "ADMXExtractor.exe", "ADMXExtractor.exe.config" )
-$visualStudioAdmx = "VisualStudio.admx"
-$visualStudioAdml = "VisualStudio.adml"
+$templateNames = @("VisualStudio", "SSMS")
 $ADMXExtractorResourcesFile = "ADMXExtractor.resources.dll"
 
 foreach ($key in $admxExtractorlanguageTable.Keys)
@@ -112,10 +111,19 @@ foreach ($key in $admxExtractorlanguageTable.Keys)
     # To$(IntermediateDrop)\admx\{admxTemplateLanguageTable.Value}\VisualSTudio.adml
     if ($key -ne "ENU") 
     {
-        $source = [System.IO.Path]::Combine($ArtifactsDir, "localize", $key, $admx, $visualStudioAdml)
-        $destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $value, $visualStudioAdml)
-        Write-Verbose "Copying $visualStudioAdml from $source to $destination."
-        Copy-Item -Path $source -Destination $destination
+        foreach ($templateName in $templateNames)
+        {
+            $file = "$templateName.adml"
+            $source = [System.IO.Path]::Combine($ArtifactsDir, "localize", $key, $admx, $file)
+            if ($templateName -eq "SSMS" -and -not (Test-Path -LiteralPath $source -ErrorAction Stop))
+            {
+                Write-Warning "Missing $file for $value. Staging the en-US file until the translation is available."
+                $source = [System.IO.Path]::Combine($ArtifactsDir, $admx, $file)
+            }
+            $destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $value, $file)
+            Write-Verbose "Copying $file from $source to $destination."
+            Copy-Item -Path $source -Destination $destination -ErrorAction Stop
+        }
     }
 }
 
@@ -129,12 +137,17 @@ foreach ($file in $exeFilesToCopy)
 }
 
 # Special handling to copy the en-US admx and adml files because they are not localized.
-$source = [System.IO.Path]::Combine($ArtifactsDir, $admx, $visualStudioAdmx)
-$destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $visualStudioAdmx)
-Write-Verbose "Copying $file from $source to $destination."
-Copy-Item -Path $source -Destination $destination
+foreach ($templateName in $templateNames)
+{
+    $file = "$templateName.admx"
+    $source = [System.IO.Path]::Combine($ArtifactsDir, $admx, $file)
+    $destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $file)
+    Write-Verbose "Copying $file from $source to $destination."
+    Copy-Item -Path $source -Destination $destination -ErrorAction Stop
 
-$source = [System.IO.Path]::Combine($ArtifactsDir, $admx, $visualStudioAdml)
-$destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $admxTemplateLanguageTable["ENU"], $visualStudioAdml)
-Write-Verbose "Copying $file from $source to $destination."
-Copy-Item -Path $source -Destination $destination
+    $file = "$templateName.adml"
+    $source = [System.IO.Path]::Combine($ArtifactsDir, $admx, $file)
+    $destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $admxTemplateLanguageTable["ENU"], $file)
+    Write-Verbose "Copying $file from $source to $destination."
+    Copy-Item -Path $source -Destination $destination -ErrorAction Stop
+}

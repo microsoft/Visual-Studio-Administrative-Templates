@@ -40,6 +40,40 @@ On Windows, you can test locally by leveraging the Windows Local Group Policy Ed
 
 **Note:** Depending on your company's policy, you might need to to force a group policy update via **gpupdate.exe** to apply changes
 
+## SQL Server Management Studio policies
+
+The shared package also includes independent SSMS templates:
+[SSMS.admx](settingFiles/admx/SSMS.admx) and
+[en-US/SSMS.adml](settingFiles/admx/en-US/SSMS.adml).
+These templates don't depend on the Visual Studio template or require SSMS or Visual Studio on the management computer.
+
+- **Local policy:** Copy the ADMX file to `%SystemRoot%\PolicyDefinitions` and the ADML file to its matching language subfolder, then open `gpedit.msc`.
+- **Domain policy:** Deploy the same files and language subfolders to the domain Central Store. Use Group Policy Management to configure and link the Group Policy Object (GPO). Managed endpoints don't need a local copy of the templates to enforce the policy.
+
+Under **Computer Configuration > Administrative Templates > Microsoft SQL Server Management Studio > Copilot**, administrators can turn off:
+
+- All GitHub Copilot functionality, including signed-in and signed-out BYOK.
+- Copilot for Individual, while retaining otherwise-eligible Business and Enterprise use.
+- Copilot Agent Mode, while retaining otherwise-permitted read-only Ask and completions.
+- MCP integration in every Copilot mode, including built-in and user-configured MCP servers.
+- BYOK without GitHub sign-in, without itself blocking otherwise-permitted signed-in BYOK.
+
+These policies write separate `REG_DWORD` values under the native 64-bit machine key
+`HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot`.
+They don't change Visual Studio policy values.
+Enabled writes `1`, Disabled writes `0`, and Not Configured removes the policy value.
+Disabled and Not Configured don't grant access or override licensing, user choices, or other restrictions.
+The master policy takes precedence without erasing the individual feature policies.
+Policies apply to every user and policy-aware SSMS instance on the machine, including different versions, channels, and experimental instances.
+
+After a change, refresh Group Policy on the endpoint, verify the resulting machine policy values, and restart every SSMS instance.
+To roll back, set the policy to **Not Configured**, refresh Group Policy, and restart SSMS. Deleting the template files alone doesn't clear configured policies.
+
+Installing templates doesn't add enforcement to an older SSMS build.
+Runtime support is targeted for SSMS 22.14; the first supporting build and release availability must be confirmed before deployment.
+While initial SSMS translations are pending, the staging script warns for each missing SSMS language file and copies the en-US file into that locale's folder.
+Localized files take precedence as they become available. Verify that all translations are present before publishing the localized package.
+
 ## Contributing
 
 This project welcomes contributions and suggestions.  Most contributions require you to agree to a
