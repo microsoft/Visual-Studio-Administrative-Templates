@@ -45,8 +45,10 @@ On Windows, you can test locally by leveraging the Windows Local Group Policy Ed
 The shared package also includes independent SSMS templates:
 [SSMS.admx](settingFiles/admx/SSMS.admx) and
 [en-US/SSMS.adml](settingFiles/admx/en-US/SSMS.adml).
-Copy the ADMX file to the policy definitions folder and the ADML file to its matching language folder, or deploy them together to your domain Central Store.
-They don't depend on the Visual Studio template and don't require SSMS or Visual Studio on the management computer.
+These templates don't depend on the Visual Studio template or require SSMS or Visual Studio on the management computer.
+
+- **Local policy:** Copy the ADMX file to `%SystemRoot%\PolicyDefinitions` and the ADML file to its matching language subfolder, then open `gpedit.msc`.
+- **Domain policy:** Deploy the same files and language subfolders to the domain Central Store. Use Group Policy Management to configure and link the Group Policy Object (GPO). Managed endpoints don't need a local copy of the templates to enforce the policy.
 
 Under **Computer Configuration > Administrative Templates > Microsoft SQL Server Management Studio > Copilot**, administrators can turn off:
 
@@ -63,7 +65,9 @@ Enabled writes `1`, Disabled writes `0`, and Not Configured removes the policy v
 Disabled and Not Configured don't grant access or override licensing, user choices, or other restrictions.
 The master policy takes precedence without erasing the individual feature policies.
 Policies apply to every user and policy-aware SSMS instance on the machine, including different versions, channels, and experimental instances.
-Restart SSMS after changes.
+
+After a change, refresh Group Policy on the endpoint, verify the resulting machine policy values, and restart every SSMS instance.
+To roll back, set the policy to **Not Configured**, refresh Group Policy, and restart SSMS. Deleting the template files alone doesn't clear configured policies.
 
 Installing templates doesn't add enforcement to an older SSMS build.
 Runtime support is targeted for SSMS 22.14; the first supporting build and release availability must be confirmed before deployment.

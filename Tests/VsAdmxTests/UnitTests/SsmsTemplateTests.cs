@@ -24,7 +24,7 @@ namespace UnitTests
             CollectionAssert.AreEquivalent(
                 new[] { "DisableCopilot", "DisableCopilotForIndividuals", "DisableAgentMode", "DisableMCP", "DisableBringYourOwnKeyNoAuth" },
                 policies.Select(policy => (string)policy.Attribute("name")!).ToArray());
-            Assert.AreEqual("Microsoft.Policies.SQLServerManagementStudio", (string?)template.Descendants(PolicyNamespace + "target").Single().Attribute("namespace"));
+            Assert.AreEqual("Microsoft.Policies.SSMS", (string?)template.Descendants(PolicyNamespace + "target").Single().Attribute("namespace"));
 
             foreach (var policy in policies)
             {

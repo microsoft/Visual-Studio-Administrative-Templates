@@ -3,7 +3,7 @@
 <policyDefinitions revision="1.0" schemaVersion="1.0"
     xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
     <policyNamespaces>
-        <target prefix="SSMS" namespace="Microsoft.Policies.SQLServerManagementStudio" />
+        <target prefix="SSMS" namespace="Microsoft.Policies.SSMS" />
     </policyNamespaces>
     <resources minRequiredRevision="1.0" />
     <supportedOn>
