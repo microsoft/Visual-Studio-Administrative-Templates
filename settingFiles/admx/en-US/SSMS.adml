@@ -15,7 +15,9 @@ If you disable or don't configure this policy, this policy doesn't restrict Copi
 
 This machine policy applies to all users and all installed SSMS instances, versions, and channels that support these policies, including experimental instances. It uses the native 64-bit HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot key and doesn't affect Visual Studio.
 
-Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.</string>
+Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.
+
+For more information, see: https://learn.microsoft.com/en-us/ssms/github-copilot/admin-controls</string>
             <string id="DisableCopilotForIndividuals_DisplayName">Turn off Copilot for Individual in SSMS</string>
             <string id="DisableCopilotForIndividuals_Explain">If you enable this policy, GitHub Copilot for Individual is blocked in SQL Server Management Studio (SSMS). Otherwise-eligible Copilot for Business and Copilot for Enterprise users can continue to use Copilot. An attached GitHub account whose license eligibility can't be determined can't bypass this restriction.
 
@@ -25,7 +27,9 @@ The Turn off GitHub Copilot in SSMS policy takes precedence and blocks all Copil
 
 This machine policy applies to all users and all installed SSMS instances, versions, and channels that support these policies, including experimental instances. It uses the native 64-bit HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot key and doesn't affect Visual Studio.
 
-Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.</string>
+Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.
+
+For more information, see: https://learn.microsoft.com/en-us/ssms/github-copilot/admin-controls</string>
             <string id="DisableAgentMode_DisplayName">Turn off Copilot Agent Mode in SSMS</string>
             <string id="DisableAgentMode_Explain">If you enable this policy, Copilot Agent Mode and other autonomous or delegated Agent Mode entry points are blocked in SQL Server Management Studio (SSMS). Read-only SSMS Ask and inline completions remain available when otherwise permitted. This policy doesn't itself disable MCP integration or Bring Your Own Key (BYOK) in read-only Ask.
 
@@ -35,7 +39,9 @@ The Turn off GitHub Copilot in SSMS policy takes precedence. The Individual, MCP
 
 This machine policy applies to all users and all installed SSMS instances, versions, and channels that support these policies, including experimental instances. It uses the native 64-bit HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot key and doesn't affect Visual Studio.
 
-Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.</string>
+Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.
+
+For more information, see: https://learn.microsoft.com/en-us/ssms/github-copilot/admin-controls</string>
             <string id="DisableMCP_DisplayName">Turn off MCP integration in SSMS</string>
             <string id="DisableMCP_Explain">If you enable this policy, Model Context Protocol (MCP) integration through Copilot is blocked in SQL Server Management Studio (SSMS). This includes discovery, connection, launch, registration, and invocation of all MCP servers, including built-in SQL Tools MCP and user-configured servers. Otherwise-permitted native SSMS tools that don't use MCP remain available, subject to their existing approvals and SQL permissions.
 
@@ -45,7 +51,9 @@ The Turn off GitHub Copilot in SSMS policy takes precedence. This policy is inde
 
 This machine policy applies to all users and all installed SSMS instances, versions, and channels that support these policies, including experimental instances. It uses the native 64-bit HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot key and doesn't affect Visual Studio.
 
-Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.</string>
+Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.
+
+For more information, see: https://learn.microsoft.com/en-us/ssms/github-copilot/admin-controls</string>
             <string id="DisableBringYourOwnKeyNoAuth_DisplayName">Turn off Bring Your Own Key without GitHub sign-in in SSMS</string>
             <string id="DisableBringYourOwnKeyNoAuth_Explain">If you enable this policy, Bring Your Own Key (BYOK) use without GitHub sign-in is blocked in SQL Server Management Studio (SSMS). This policy doesn't itself block otherwise-permitted signed-in BYOK.
 
@@ -55,7 +63,9 @@ The Turn off GitHub Copilot in SSMS policy takes precedence and blocks both sign
 
 This machine policy applies to all users and all installed SSMS instances, versions, and channels that support these policies, including experimental instances. It uses the native 64-bit HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot key and doesn't affect Visual Studio.
 
-Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.</string>
+Restart SSMS after changing this policy. Installing templates alone doesn't add policy support to SSMS.
+
+For more information, see: https://learn.microsoft.com/en-us/ssms/github-copilot/admin-controls</string>
         </stringTable>
     </resources>
 </policyDefinitionResources>
