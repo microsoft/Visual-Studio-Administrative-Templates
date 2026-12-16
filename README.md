@@ -71,7 +71,8 @@ To roll back, set the policy to **Not Configured**, refresh Group Policy, and re
 
 Installing templates doesn't add enforcement to an older SSMS build.
 Runtime support is targeted for SSMS 22.14; the first supporting build and release availability must be confirmed before deployment.
-The new SSMS language resources are registered with the existing localization pipeline; translated resources must be produced before publishing the localized package.
+While initial SSMS translations are pending, the staging script warns for each missing SSMS language file and copies the en-US file into that locale's folder.
+Localized files take precedence as they become available. Verify that all translations are present before publishing the localized package.
 
 ## Contributing
 

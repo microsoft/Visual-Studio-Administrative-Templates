@@ -115,6 +115,11 @@ foreach ($key in $admxExtractorlanguageTable.Keys)
         {
             $file = "$templateName.adml"
             $source = [System.IO.Path]::Combine($ArtifactsDir, "localize", $key, $admx, $file)
+            if ($templateName -eq "SSMS" -and -not (Test-Path -LiteralPath $source -ErrorAction Stop))
+            {
+                Write-Warning "Missing $file for $value. Staging the en-US file until the translation is available."
+                $source = [System.IO.Path]::Combine($ArtifactsDir, $admx, $file)
+            }
             $destination = [System.IO.Path]::Combine($IntermediateDropPath, $admx, $value, $file)
             Write-Verbose "Copying $file from $source to $destination."
             Copy-Item -Path $source -Destination $destination -ErrorAction Stop
