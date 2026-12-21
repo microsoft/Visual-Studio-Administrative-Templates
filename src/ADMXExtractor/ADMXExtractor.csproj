@@ -65,12 +65,18 @@
 	  <TranslationFile>$(MSBuildThisFileDirectory)..\loc\lcl\{Lang}\VisualStudio.adml.lcl</TranslationFile>
 	  <SettingsFile>..\..\P210IncTermNoResId.lss</SettingsFile>
 	</FilesToLocalize>
+	<FilesToLocalize Include="$(OutDir)\admx\SSMS.adml">
+	  <TranslationFile>$(MSBuildThisFileDirectory)..\loc\lcl\{Lang}\SSMS.adml.lcl</TranslationFile>
+	  <SettingsFile>..\..\P210IncTermNoResId.lss</SettingsFile>
+	</FilesToLocalize>
   </ItemGroup>
 
 
 	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
 		<Exec Command="xcopy /d /i /y &quot;$(ProjectDir)..\..\settingFiles\admx\VisualStudio.admx&quot; &quot;$(TargetDir)\admx\&quot;" />
 		<Exec Command="xcopy /d /i /y &quot;$(ProjectDir)..\..\settingFiles\admx\en-US\VisualStudio.adml&quot; &quot;$(TargetDir)\admx\&quot;" />
+		<Exec Command="xcopy /d /i /y &quot;$(ProjectDir)..\..\settingFiles\admx\SSMS.admx&quot; &quot;$(TargetDir)\admx\&quot;" />
+		<Exec Command="xcopy /d /i /y &quot;$(ProjectDir)..\..\settingFiles\admx\en-US\SSMS.adml&quot; &quot;$(TargetDir)\admx\&quot;" />
 	</Target>
 	
 </Project>

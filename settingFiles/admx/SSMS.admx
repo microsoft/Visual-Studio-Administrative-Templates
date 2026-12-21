@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) Microsoft Corporation. Licensed under the MIT license. -->
+<policyDefinitions revision="1.0" schemaVersion="1.0"
+    xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+    <policyNamespaces>
+        <target prefix="SSMS" namespace="Microsoft.Policies.SSMS" />
+    </policyNamespaces>
+    <resources minRequiredRevision="1.0" />
+    <supportedOn>
+        <definitions>
+            <definition name="SsmsPolicyAwareBuilds" displayName="$(string.SsmsPolicyAwareBuilds)" />
+        </definitions>
+    </supportedOn>
+    <categories>
+        <category name="SSMS" displayName="$(string.SsmsCategoryName)" />
+        <category name="CopilotSettings" displayName="$(string.CopilotCategoryName)">
+            <parentCategory ref="SSMS" />
+        </category>
+    </categories>
+    <policies>
+        <policy name="DisableCopilot" class="Machine"
+            displayName="$(string.DisableCopilot_DisplayName)"
+            explainText="$(string.DisableCopilot_Explain)"
+            key="SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot"
+            valueName="DisableCopilot">
+            <parentCategory ref="CopilotSettings" />
+            <supportedOn ref="SsmsPolicyAwareBuilds" />
+            <enabledValue>
+                <decimal value="1" />
+            </enabledValue>
+            <disabledValue>
+                <decimal value="0" />
+            </disabledValue>
+        </policy>
+        <policy name="DisableCopilotForIndividuals" class="Machine"
+            displayName="$(string.DisableCopilotForIndividuals_DisplayName)"
+            explainText="$(string.DisableCopilotForIndividuals_Explain)"
+            key="SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot"
+            valueName="DisableCopilotForIndividuals">
+            <parentCategory ref="CopilotSettings" />
+            <supportedOn ref="SsmsPolicyAwareBuilds" />
+            <enabledValue>
+                <decimal value="1" />
+            </enabledValue>
+            <disabledValue>
+                <decimal value="0" />
+            </disabledValue>
+        </policy>
+        <policy name="DisableAgentMode" class="Machine"
+            displayName="$(string.DisableAgentMode_DisplayName)"
+            explainText="$(string.DisableAgentMode_Explain)"
+            key="SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot"
+            valueName="DisableAgentMode">
+            <parentCategory ref="CopilotSettings" />
+            <supportedOn ref="SsmsPolicyAwareBuilds" />
+            <enabledValue>
+                <decimal value="1" />
+            </enabledValue>
+            <disabledValue>
+                <decimal value="0" />
+            </disabledValue>
+        </policy>
+        <policy name="DisableMCP" class="Machine"
+            displayName="$(string.DisableMCP_DisplayName)"
+            explainText="$(string.DisableMCP_Explain)"
+            key="SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot"
+            valueName="DisableMCP">
+            <parentCategory ref="CopilotSettings" />
+            <supportedOn ref="SsmsPolicyAwareBuilds" />
+            <enabledValue>
+                <decimal value="1" />
+            </enabledValue>
+            <disabledValue>
+                <decimal value="0" />
+            </disabledValue>
+        </policy>
+        <policy name="DisableBringYourOwnKeyNoAuth" class="Machine"
+            displayName="$(string.DisableBringYourOwnKeyNoAuth_DisplayName)"
+            explainText="$(string.DisableBringYourOwnKeyNoAuth_Explain)"
+            key="SOFTWARE\Policies\Microsoft\SQL Server Management Studio\Copilot"
+            valueName="DisableBringYourOwnKeyNoAuth">
+            <parentCategory ref="CopilotSettings" />
+            <supportedOn ref="SsmsPolicyAwareBuilds" />
+            <enabledValue>
+                <decimal value="1" />
+            </enabledValue>
+            <disabledValue>
+                <decimal value="0" />
+            </disabledValue>
+        </policy>
+    </policies>
+</policyDefinitions>
